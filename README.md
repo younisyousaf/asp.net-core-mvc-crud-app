@@ -8,3 +8,7 @@ The application will demonstrate the basic structure of an MVC project, includin
 1. User Registertion
 2. User Login
 3. Products CRUD (JWT)
+
+# JWT Key
+
+Go the website [JWT Secret Key Generator](https://jwtsecretkeygenerator.com/) and generate a random key.
