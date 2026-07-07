@@ -1,0 +1,76 @@
+﻿@using first_mvc_web_app.DTOs.User
+@model UserDto
+
+@if (!string.IsNullOrEmpty(ViewBag.ErrorMessage as string))
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @ViewBag.ErrorMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-header text-center">
+                    <h4 class="mb-0">User Registration</h4>
+                </div>
+
+                <div class="card-body">
+                    <form method="post" asp-action="CreateUser">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="username"
+                                   name="username"
+                                   asp-for="Username"
+                                   placeholder="Enter your username"
+                                    />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email"
+                                   class="form-control"
+                                   id="email"
+                                   name="email"
+                                   asp-for="Email"
+                                   placeholder="Enter your email"
+                                    />
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password"
+                                   class="form-control"
+                                   id="password"
+                                   name="password"
+                                   asp-for="Password"
+                                   placeholder="Enter your password"
+                                    />
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                Register
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-footer text-center">
+                    <small>
+                        Already have an account?
+                        @* Method 1*@
+                        @* <a href="/Auth/Login">Login</a> *@
+                        
+                        @*Method 2*@
+                        <a asp-action="Login"> Login</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
