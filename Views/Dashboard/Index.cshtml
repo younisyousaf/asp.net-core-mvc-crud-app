@@ -1,0 +1,119 @@
+﻿@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close">
+        </button>
+    </div>
+}
+
+<div class="container mt-5">
+
+    <div class="mb-4">
+        <h2>Dashboard</h2>
+        <p class="text-muted">Welcome to the Product Management System.</p>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Products</h6>
+                    <h2 class="text-primary">25</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Categories</h6>
+                    <h2 class="text-success">8</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Orders</h6>
+                    <h2 class="text-warning">18</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <h6 class="text-muted">Users</h6>
+                    <h2 class="text-danger">10</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="card shadow-sm mt-5">
+        <div class="card-header">
+            Quick Actions
+        </div>
+
+        <div class="card-body">
+
+            <div class="d-flex flex-wrap gap-3">
+
+                <a asp-controller="Product"
+                   asp-action="Index"
+                   class="btn btn-primary">
+                    Manage Products
+                </a>
+
+                <a asp-controller="Product"
+                   asp-action="AddProduct"
+                   class="btn btn-success">
+                    Add Product
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="card shadow-sm mt-4">
+        <div class="card-header">
+            Recent Activity
+        </div>
+
+        <div class="card-body">
+
+            <ul class="list-group list-group-flush">
+
+                <li class="list-group-item">
+                    Product <strong>iPhone 16 Pro</strong> was added.
+                </li>
+
+                <li class="list-group-item">
+                    Product <strong>Galaxy S25</strong> was updated.
+                </li>
+
+                <li class="list-group-item">
+                    Product <strong>MacBook Air</strong> was deleted.
+                </li>
+
+                <li class="list-group-item">
+                    New user registered.
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+
+</div>
